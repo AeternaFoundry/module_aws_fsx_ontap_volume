@@ -45,25 +45,29 @@ Optional:
     - tiering_policy (block):
         - cooling_period (optional)
         - name (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     name                                 = string
     storage_virtual_machine_id           = string
-    tags_all                             = optional(map(string))
-    tags                                 = optional(map(string))
-    storage_efficiency_enabled           = optional(bool)
-    snapshot_policy                      = optional(string)
-    skip_final_backup                    = optional(bool)
-    size_in_megabytes                    = optional(number)
-    size_in_bytes                        = optional(string)
-    security_style                       = optional(string)
-    region                               = optional(string)
-    ontap_volume_type                    = optional(string)
-    junction_path                        = optional(string)
-    final_backup_tags                    = optional(map(string))
-    copy_tags_to_backups                 = optional(bool)
     bypass_snaplock_enterprise_retention = optional(bool)
+    copy_tags_to_backups                 = optional(bool)
+    final_backup_tags                    = optional(map(string))
+    junction_path                        = optional(string)
+    ontap_volume_type                    = optional(string)
+    region                               = optional(string)
+    security_style                       = optional(string)
+    size_in_bytes                        = optional(string)
+    size_in_megabytes                    = optional(number)
+    skip_final_backup                    = optional(bool)
+    snapshot_policy                      = optional(string)
+    storage_efficiency_enabled           = optional(bool)
+    tags                                 = optional(map(string))
+    tags_all                             = optional(map(string))
     volume_style                         = optional(string)
     volume_type                          = optional(string)
     aggregate_configuration = optional(object({
@@ -97,6 +101,11 @@ EOT
     tiering_policy = optional(object({
       cooling_period = optional(number)
       name           = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

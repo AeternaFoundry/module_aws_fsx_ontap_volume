@@ -3,20 +3,20 @@ resource "aws_fsx_ontap_volume" "fsx_ontap_volumes" {
 
   name                                 = each.value.name
   storage_virtual_machine_id           = each.value.storage_virtual_machine_id
-  tags_all                             = each.value.tags_all
-  tags                                 = each.value.tags
-  storage_efficiency_enabled           = each.value.storage_efficiency_enabled
-  snapshot_policy                      = each.value.snapshot_policy
-  skip_final_backup                    = each.value.skip_final_backup
-  size_in_megabytes                    = each.value.size_in_megabytes
-  size_in_bytes                        = each.value.size_in_bytes
-  security_style                       = each.value.security_style
-  region                               = each.value.region
-  ontap_volume_type                    = each.value.ontap_volume_type
-  junction_path                        = each.value.junction_path
-  final_backup_tags                    = each.value.final_backup_tags
-  copy_tags_to_backups                 = each.value.copy_tags_to_backups
   bypass_snaplock_enterprise_retention = each.value.bypass_snaplock_enterprise_retention
+  copy_tags_to_backups                 = each.value.copy_tags_to_backups
+  final_backup_tags                    = each.value.final_backup_tags
+  junction_path                        = each.value.junction_path
+  ontap_volume_type                    = each.value.ontap_volume_type
+  region                               = each.value.region
+  security_style                       = each.value.security_style
+  size_in_bytes                        = each.value.size_in_bytes
+  size_in_megabytes                    = each.value.size_in_megabytes
+  skip_final_backup                    = each.value.skip_final_backup
+  snapshot_policy                      = each.value.snapshot_policy
+  storage_efficiency_enabled           = each.value.storage_efficiency_enabled
+  tags                                 = each.value.tags
+  tags_all                             = each.value.tags_all
   volume_style                         = each.value.volume_style
   volume_type                          = each.value.volume_type
 
@@ -76,6 +76,15 @@ resource "aws_fsx_ontap_volume" "fsx_ontap_volumes" {
     content {
       cooling_period = tiering_policy.value.cooling_period
       name           = tiering_policy.value.name
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 }
